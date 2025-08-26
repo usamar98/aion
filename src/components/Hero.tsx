@@ -342,15 +342,14 @@ export default function Hero() {
         >
           {/* Main Heading */}
           <motion.h1 
-            className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 leading-tight"
+            className="text-4xl md:text-5xl lg:text-5xl font-bold text-white mb-8 leading-tight"
             variants={itemVariants}
           >
             <span className="text-gray-400">
-              Aion AI
             </span>
             <br />
             <span className="text-white/90">
-              The Real-Time Security Layer for Web3
+              Aion AI is an all-in-one Web3 security and privacy tool that protects from phishing and exploits while keeping your on-chain activity anonymous.
             </span>
           </motion.h1>
           
@@ -359,7 +358,7 @@ export default function Hero() {
             className="text-xl md:text-3xl text-white/80 mb-6 max-w-4xl mx-auto leading-relaxed font-light"
             variants={itemVariants}
           >
-            Aion AI protects users before they click, connect, or sign.
+            Aion AI is the first AI-powered Web3 platform combining real-time contract security, phishing protection, and stealth privacy in one ecosystem. From token scanners to shielded wallets, we defend your on-chain experience end-to-end.
           </motion.p>
           
           {/* Description */}
@@ -367,7 +366,7 @@ export default function Hero() {
             className="text-lg md:text-xl text-white/70 mb-12 max-w-5xl mx-auto leading-relaxed"
             variants={itemVariants}
           >
-            Our Telegram-first, AI-powered bots detect malicious contracts, phishing links, wallet drainers and scam infrastructure before they cause damage.
+            Your defense system for Web3. All in one place.
           </motion.p>
           
           {/* CTA Buttons */}
@@ -383,6 +382,7 @@ export default function Hero() {
                 color: "rgb(156, 163, 175)"
               }}
               whileTap={{ scale: 0.95 }}
+              onClick={() => window.open('https://app.uniswap.org/explore/tokens/ethereum/0x07B38821D8DD917BB76abe7497325BDfdc9f47e6', '_blank')}
             >
               <span className="flex items-center justify-center gap-1.5 sm:gap-2">
                 Buy $Aion
@@ -397,6 +397,7 @@ export default function Hero() {
                 color: "rgb(156, 163, 175)"
               }}
               whileTap={{ scale: 0.95 }}
+              onClick={() => window.open('https://t.me/Aionaibot', '_blank')}
             >
               <span className="flex items-center justify-center gap-1.5 sm:gap-2">
                 🤖 Try Aion Bot

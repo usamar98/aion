@@ -102,6 +102,7 @@ export default function Header() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.7, duration: 0.5 }}
+              onClick={() => window.open('https://aion-ai.gitbook.io/aion-ai/', '_blank')}
             >
               <span className="relative z-10 font-semibold">WhitePaper</span>
               <motion.div 
@@ -195,6 +196,7 @@ export default function Header() {
                 animate={{ opacity: isMenuOpen ? 1 : 0, y: isMenuOpen ? 0 : 20 }}
                 transition={{ delay: 0.6, duration: 0.3 }}
                 whileTap={{ scale: 0.98 }}
+                onClick={() => window.open('https://aion-ai.gitbook.io/aion-ai/', '_blank')}
               >
                 WhitePaper
               </motion.button>

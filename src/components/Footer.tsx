@@ -33,15 +33,14 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-gray-400">Contact</h4>
             <ul className="space-y-2 text-gray-500">
-              <li>security@aion.ai</li>
-              <li>Telegram: @AionAI</li>
+              <li>Telegram: @aionaieth</li>
               <li>Web3 Security Hub</li>
             </ul>
           </div>
         </div>
         
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
-          <p>&copy; 2024 AION AI. All rights reserved. Protecting Web3, one transaction at a time.</p>
+          <p>&copy; 2025 AION AI. All rights reserved. Protecting Web3, one transaction at a time.</p>
         </div>
       </div>
     </footer>

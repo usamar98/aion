@@ -5,8 +5,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import ProblemSolution from '@/components/ProblemSolution'
-import Process from '@/components/Process'
+// import Process from '@/components/Process'
 import Tokenomics from '@/components/Tokenomics'
+import KeyFeatures from '@/components/KeyFeatures'
 import Roadmap from '@/components/Roadmap'
 import AboutUs from '@/components/AboutUs'
 import Footer from '@/components/Footer'
@@ -16,56 +17,39 @@ export default function Home() {
     // Register ScrollTrigger plugin
     gsap.registerPlugin(ScrollTrigger)
 
-    // Smooth scrolling with GSAP
-    let smoother: any
-    
-    const initSmoothScrolling = () => {
-      // Create smooth scrolling effect
-      const scrollContainer = document.documentElement
-      
-      gsap.set(scrollContainer, {
-        scrollBehavior: 'auto'
-      })
+    // Optimize ScrollTrigger for performance
+    ScrollTrigger.config({
+      autoRefreshEvents: "visibilitychange,DOMContentLoaded,load",
+      ignoreMobileResize: true
+    })
 
-      // Add smooth scroll animation
-      let currentY = 0
-      let targetY = 0
-      let ease = 0.08
-
-      const updateScroll = () => {
-        targetY = window.scrollY
-        currentY += (targetY - currentY) * ease
-        
-        if (Math.abs(targetY - currentY) < 0.1) {
-          currentY = targetY
-        }
-        
-        requestAnimationFrame(updateScroll)
+    // Batch DOM updates for better performance
+    ScrollTrigger.batch("section", {
+      onEnter: (elements) => {
+        gsap.fromTo(elements, 
+          { opacity: 0, y: 50 }, 
+          { opacity: 1, y: 0, duration: 0.6, stagger: 0.1 }
+        )
+      },
+      onLeave: (elements) => {
+        // Pause heavy animations when leaving viewport
+        elements.forEach(el => {
+          const animations = gsap.getTweensOf(el)
+          animations.forEach(anim => anim.pause())
+        })
+      },
+      onEnterBack: (elements) => {
+        // Resume animations when entering back
+        elements.forEach(el => {
+          const animations = gsap.getTweensOf(el)
+          animations.forEach(anim => anim.resume())
+        })
       }
+    })
 
-      updateScroll()
-
-      // Refresh ScrollTrigger on resize
-      const handleResize = () => {
-        ScrollTrigger.refresh()
-      }
-
-      window.addEventListener('resize', handleResize)
-
-      return () => {
-        window.removeEventListener('resize', handleResize)
-        ScrollTrigger.killAll()
-      }
-    }
-
-    // Initialize after a short delay to ensure DOM is ready
-    const timer = setTimeout(() => {
-      smoother = initSmoothScrolling()
-    }, 100)
+    ScrollTrigger.refresh()
 
     return () => {
-      clearTimeout(timer)
-      if (smoother) smoother()
       ScrollTrigger.killAll()
     }
   }, [])
@@ -75,8 +59,9 @@ export default function Home() {
       <Header />
       <Hero />
       <ProblemSolution />
-      <Process />
-      <Tokenomics />
+      {/* <Process /> */}
+      {/* <Tokenomics /> */}
+      <KeyFeatures />
       <Roadmap />
       <AboutUs />
       <Footer />

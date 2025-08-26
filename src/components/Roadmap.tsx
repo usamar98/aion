@@ -1,7 +1,6 @@
 'use client'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { Scene } from './rubikcube'
 
 export default function Roadmap() {
   const ref = useRef(null)
@@ -14,15 +13,16 @@ export default function Roadmap() {
       icon: "🚀",
       color: "from-gray-400 to-gray-600",
       borderColor: "border-gray-400/30",
-      description: "Establishing Aion as the go-to security layer for Telegram, dApps, and developers.",
+      description: "Establishing Aion as the go-to security layer for Telegram, dApps and developers.",
       items: [
         "Launch of $AION Token (utility-based, no staking)",
-        "Aion Bot (Telegram-native link, wallet scanner)",
-        "Phishing Link Detection (CharBERT AI)",
-        "Wallet Risk Dashboard (STFN-based engine)",
-        "Developer API (wallets + URLs)",
-        "GitBook documentation and open developer portal",
-        "Internal alpha of Aion Trace (fund tracking engine)"
+        "GitBook documentation",
+        "Aion Ai Bot preview + Demo Video",
+        "Phishing Link Detection",
+        "Wallet Risk Dashboard",
+        "Contract Deep Analysis",
+        "Trace Stolen funds",
+        "Partnerships"
       ]
     },
     {
@@ -33,13 +33,16 @@ export default function Roadmap() {
       borderColor: "border-gray-400/30",
       description: "Extending detection capabilities, opening up customization, and layering AI intelligence.",
       items: [
-        "Full release of Aion Trace (visual graph tracing of hacked funds)",
+        "Whitepaper V2",
+        "Aion Lab utility use-cases",
+        "Preview + Demo Video OF AION AI",
+        "Beta release of Aion Lab (visual graph tracing of hacked funds)",
         "CharBERT v2 with multilingual phishing detection",
-        "Smart Contract Scanner (honeypot, drainers, proxy detection)",
+        "Smart Contract Scanner (honeypot, drainers and proxy detection)",
         "Project onboarding: token-gated bot access via $AION",
         "Web dashboard for user scan history + group security logs",
-        "Partner integrations with launchpads, bots, and community tools",
-        "SDKs for React, Node.js, and Python"
+        "Partner integrations with launchpads, bots and community tools",
+        "SDKs for React, Node.js and Python"
       ]
     },
     {
@@ -50,25 +53,47 @@ export default function Roadmap() {
       borderColor: "border-gray-400/30",
       description: "Aion evolves from a product to an ecosystem — with user-governed threat intelligence.",
       items: [
-        "Aion Trace Pro for DAOs, security firms, and forensic teams",
+        "Aion Trace Pro for DAOs, security firms and forensic teams",
         "Open up Aion Lab internal research for contributors",
         "Bug bounty and white-hat incentive program",
         "Strategic alliances with leading Web3 platforms & RPC providers",
-        "Embed detection in wallets, block explorers, and dApps"
+        "Embed detection in wallets, block explorers, and dApps",
+        "Each phase gets us closer to an autonomous, AI-first security layer for the decentralized web."
       ]
     }
   ]
 
   return (
-    <section className="py-20 relative overflow-hidden" ref={ref}>
-      {/* Rubik's Cube Animation Background */}
+    <section className="py-20 relative overflow-hidden" ref={ref} style={{ backgroundColor: '#000000' }}>
+      {/* Simple Background */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-black" />
-        <div className="absolute inset-0 opacity-30">
-          <Scene />
-        </div>
-        {/* Dark overlay for better text readability */}
-        <div className="absolute inset-0 bg-black/60" />
+        {/* Subtle gradient overlay for better text readability - starting from right */}
+        <div className="absolute inset-0 bg-gradient-to-bl from-black via-gray-900/20 to-black" />
+        
+        {/* Decorative background elements - positioned from right */}
+        <motion.div
+          className="absolute top-1/4 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.2, 0.4, 0.2]
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity
+          }}
+        />
+        <motion.div
+          className="absolute bottom-1/4 right-1/3 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"
+          animate={{
+            scale: [1.2, 1, 1.2],
+            opacity: [0.4, 0.2, 0.4]
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity
+          }}
+        />
       </div>
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

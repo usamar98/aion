@@ -1,6 +1,6 @@
 'use client'
 import { motion, useInView } from 'framer-motion'
-import { useRef, useState, useEffect } from 'react'
+import { useRef, useState, useEffect, useCallback } from 'react'
 
 const tokenomicsData = [
   {
@@ -50,51 +50,87 @@ export default function Tokenomics() {
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
+  const intervalRef = useRef<NodeJS.Timeout | null>(null)
 
+  // Use Intersection Observer for better performance
   useEffect(() => {
-    if (isPaused) return
-    
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % tokenomicsData.length)
-    }, 4000)
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting)
+      },
+      { threshold: 0.1, rootMargin: '100px' } // Increased margin
+    )
 
-    return () => clearInterval(interval)
-  }, [isPaused])
+    if (ref.current) {
+      observer.observe(ref.current)
+    }
+
+    return () => observer.disconnect()
+  }, [])
+
+  // Optimized carousel with proper cleanup
+  useEffect(() => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current)
+    }
+    
+    if (isPaused || !isVisible) return
+    
+    intervalRef.current = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % tokenomicsData.length)
+    }, 5000) // Increased from 4000ms
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current)
+      }
+    }
+  }, [isPaused, isVisible])
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current)
+      }
+    }
+  }, [])
 
   const currentItem = tokenomicsData[currentIndex]
 
   return (
     <section 
       id="tokenomics" 
-      className="py-20 relative overflow-hidden min-h-screen" 
-      style={{ backgroundColor: '#000000' }} 
+      className="py-20 relative scroll-mt-20 will-change-scroll" 
+      style={{ 
+        backgroundColor: '#000000',
+        transform: 'translateZ(0)',
+        contain: 'layout style paint'
+      }} 
       ref={ref}
     >
-      {/* Background Image */}
+      {/* Optimized Background Images */}
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
-        style={{
-          // backgroundImage: 'url(/screenshot.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center'
-        }}
-      />
-      
-      {/* Background Images */}
-      <div 
-        className="absolute top-0 right-0 w-1/2 h-1/2 bg-cover bg-center bg-no-repeat opacity-20 z-0"
+        className="absolute top-0 right-0 w-1/2 h-1/2 opacity-20 z-0"
         style={{
           backgroundImage: 'url(/animation-2.png)',
           backgroundSize: 'cover',
-          backgroundPosition: 'center'
+          backgroundPosition: 'center',
+          transform: 'translateZ(0)',
+          contain: 'strict',
+          willChange: 'auto' // Remove will-change when not animating
         }}
       />
       <div 
-        className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-cover bg-center bg-no-repeat opacity-20 z-0"
+        className="absolute bottom-0 left-0 w-1/2 h-1/2 opacity-20 z-0"
         style={{
           backgroundImage: 'url(/animation-2.png)',
           backgroundSize: 'cover',
-          backgroundPosition: 'center'
+          backgroundPosition: 'center',
+          transform: 'translateZ(0)',
+          contain: 'strict',
+          willChange: 'auto'
         }}
       />
       
@@ -123,30 +159,40 @@ export default function Tokenomics() {
             </p>
           </motion.div>
 
-          {/* Main Interactive Display */}
+          {/* Main Interactive Display - Further Optimized */}
           <motion.div
-            className="relative bg-black/20 backdrop-blur-sm border border-gray-700/30 rounded-3xl p-8 md:p-12 mb-12 min-h-[500px] overflow-hidden"
+            className="relative bg-black/20 backdrop-blur-sm border border-gray-700/30 rounded-3xl p-8 md:p-12 mb-12 min-h-[500px]"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
+            style={{ 
+              transform: 'translateZ(0)',
+              contain: 'layout style'
+            }}
           >
-            {/* Animated Background Elements */}
-            <div className="absolute inset-0 overflow-hidden">
-              <motion.div
-                className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-yellow-400/5 via-transparent to-yellow-600/5 rounded-full"
-                animate={{
-                  rotate: [0, 360]
-                }}
-                transition={{
-                  duration: 20,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-              />
-            </div>
-
+            {/* Simplified Background Animation */}
+            {isVisible && (
+              <div className="absolute inset-0 overflow-hidden">
+                <motion.div
+                  className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-yellow-400/3 via-transparent to-yellow-600/3 rounded-full"
+                  animate={{
+                    rotate: [0, 360]
+                  }}
+                  transition={{
+                    duration: 120, // Much slower for better performance
+                    repeat: Infinity,
+                    ease: "linear"
+                  }}
+                  style={{ 
+                    transform: 'translateZ(0)',
+                    contain: 'strict'
+                  }}
+                />
+              </div>
+            )}
+            
             {/* Content Display Area */}
             <div className="relative z-10 min-h-[300px] flex flex-col justify-center">
               <motion.div

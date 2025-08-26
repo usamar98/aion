@@ -24,8 +24,8 @@
 @tailwind utilities;
 
 html {
-  scroll-behavior: smooth;
   background-color: #000000;
+  overflow-x: hidden;
 }
 
 body {
@@ -33,6 +33,12 @@ body {
   background: #000000;
   color: #ffffff;
   min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Enhanced smooth scrolling - simplified */
+html {
+  scroll-behavior: smooth;
 }
 
 /* Custom animations */
@@ -68,6 +74,7 @@ body {
 /* Smooth transitions */
 * {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
 }
 
 /* Hover effects */
@@ -84,15 +91,81 @@ body {
   box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
 }
 
-/* Ensure all elements inherit the dark theme */
-* {
-  box-sizing: border-box;
-}
-
 /* Override any white backgrounds */
 section, div, main, article, aside, nav, header, footer {
   background-color: transparent;
 }
+
+/* Add these optimizations at the end of your CSS */
+
+/* Enhanced scroll performance optimizations */
+.will-change-scroll {
+  will-change: scroll-position;
+}
+
+/* Optimize animation containers further */
+.animation-container,
+.will-change-transform {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  contain: layout style paint;
+}
+
+/* Better section optimization */
+section {
+  contain: layout style;
+  transform: translateZ(0);
+  isolation: isolate;
+}
+
+/* Optimize framer-motion components */
+[data-framer-component] {
+  transform: translateZ(0);
+  contain: layout style;
+}
+
+/* Reduce repaints during scroll */
+.scroll-optimized {
+  transform: translateZ(0);
+  will-change: transform;
+  contain: strict;
+}
+
+/* Force hardware acceleration for smooth scrolling */
+html {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+body {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Optimize background images */
+[style*="background-image"] {
+  transform: translateZ(0);
+  contain: strict;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Remove the global transition that was causing performance issues */
+/* * {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+} */
 body {
   font-family: Arial, Helvetica, sans-serif;
 }
